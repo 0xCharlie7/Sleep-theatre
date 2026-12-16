@@ -1,8 +1,10 @@
 # Sleep Theatre
 
+### ▶ [Watch it live: 0xcharlie7.github.io/Sleep-theatre](https://0xcharlie7.github.io/Sleep-theatre/)
+
 **A TV channel to fall asleep to.** Soft, huggable plushies live out their night across slowly changing scenes, with warm light, generative sound and a sleep timer that gently fades everything to black.
 
-No frameworks, no build step, no assets: every pixel and every sound is generated in the browser with Canvas 2D and the Web Audio API.
+No frameworks, no build step: every plushie, scene and sound is generated in the browser with Canvas 2D and the Web Audio API (the only images are the scene-picker thumbnails).
 
 ![Bedroom on a rainy night](docs/screenshots/bedroom.jpg)
 
@@ -14,7 +16,9 @@ No frameworks, no build step, no assets: every pixel and every sound is generate
 
 ## Quick start
 
-Open `index.html` in any modern browser. That's it.
+The easiest way is the [live version](https://0xcharlie7.github.io/Sleep-theatre/), hosted on GitHub Pages straight from the `main` branch. Nothing to install.
+
+To run it locally, open `index.html` in any modern browser. That's it.
 
 To watch it on a TV, tablet or phone on the same network, serve the folder:
 
@@ -23,7 +27,7 @@ python3 -m http.server 8080
 # then open http://<your-computer-ip>:8080 on the other device
 ```
 
-Pick a sleep timer, press **Good night**, then choose a scene. Best in landscape and fullscreen. It also works as a static site on GitHub Pages (Settings → Pages → deploy from `main`, root folder).
+Pick a sleep timer, press **Good night**, then choose a scene. Best in landscape and fullscreen.
 
 ### Controls
 
