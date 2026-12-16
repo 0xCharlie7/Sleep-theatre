@@ -1,0 +1,11 @@
+{
+  "name": "Sleep Theatre",
+  "short_name": "Sleep Theatre",
+  "description": "A channel to fall asleep to, with calm little plushies.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0c080c",
+  "theme_color": "#120c12",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
