@@ -813,7 +813,11 @@
       }
     }
     drawFront(ctx, sc, T) {
-      const p = sc.project(this.x, this.z), u = p.u, X = p.X, Y = p.Y - 0.2 * u;
+      this.drawFlames(ctx, sc, T);
+      this.drawFrontStones(ctx, sc);
+    }
+    drawFlames(ctx, sc, T, k = 1) {
+      const p = sc.project(this.x, this.z), u = p.u * k, X = p.X, Y = p.Y - 0.2 * p.u;
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       const tongues = [[-0.42, 1.3, '#ff7a3a'], [0.4, 1.4, '#ff8a3e'], [0, 2.1, '#ff9a48'], [-0.2, 1.6, '#ffb45a'], [0.2, 1.7, '#ffb45a'], [0, 1.1, '#ffe0a0']];
@@ -834,6 +838,9 @@
         ctx.fill();
       });
       ctx.restore();
+    }
+    drawFrontStones(ctx, sc) {
+      const p = sc.project(this.x, this.z), u = p.u, X = p.X;
       for (let i = 0; i < 7; i++) {
         const a = (i / 6) * Math.PI;
         ctx.fillStyle = i % 2 ? '#5d4b45' : '#6a5650';
@@ -1181,6 +1188,8 @@
     constructor() { super(true); }
   }
 
+  // exposed so other art styles (js/drawn.js) can reuse the scene logic
+  SL._classes = { Scene, Bed, Beanbag, Bedroom, RainyBedroom, Tree, Hammock, Fence, Meadow, Fire, Log, Tent, Campfire, CloudPillow, Clouds };
   SL.SCENES = { bedroom: Bedroom, rainy: RainyBedroom, meadow: Meadow, campfire: Campfire, clouds: Clouds };
   // Shown in the scene picker
   SL.SCENE_INFO = [

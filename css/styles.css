@@ -97,6 +97,27 @@ h1 {
   text-align: center;
 }
 .picker h2 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 32px); font-weight: 700; color: #f3dcc3; }
+.styles {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 6px 0 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.styles button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink-dim);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: background 0.4s, color 0.4s;
+}
+.styles button.on { color: #2a1a14; background: linear-gradient(180deg, #f2c08e, #de9a62); font-weight: 600; }
 .picker .sub { margin: 0 0 22px; font-size: 14px; line-height: 1.5; color: var(--ink-dim); }
 .scenes {
   display: grid;

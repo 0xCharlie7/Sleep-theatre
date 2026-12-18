@@ -25,6 +25,8 @@
       this.fade = null;
       this.lastName = null;
       this.autoChange = false; // off by default: stay in the chosen scene
+      // 'drawn' (hand-painted sprites, js/drawn.js), 'classic' (code-drawn) or '3d' (js/three-scenes.js)
+      this.style = (SL.STYLE_INFO && SL.STYLE_INFO[0].key) || 'classic';
       this.resize();
       this.cur = this.make(this.nextName());
       this.sceneTime = 0;
@@ -33,7 +35,7 @@
 
     nextName() {
       const cur = this.fade ? this.fade.next.name : this.cur && this.cur.name;
-      const names = Object.keys(SL.SCENES).filter((n) => n !== this.lastName && n !== cur);
+      const names = Object.keys(this.sceneSet()).filter((n) => n !== this.lastName && n !== cur);
       const n = SL.pick(names);
       this.lastName = n;
       return n;
@@ -41,8 +43,14 @@
 
     sleepy() { return 0.15 + 0.85 * this.night; }
 
+    sceneSet() {
+      return (SL.STYLES && SL.STYLES[this.style]) || SL.SCENES;
+    }
+
     make(name) {
-      const S = new SL.SCENES[name]();
+      const set = this.sceneSet();
+      const S = new (set[name] || SL.SCENES[name])();
+      S.style = this.style;
       S.sleepy = this.sleepy();
       S.resize(this.W, this.H);
       S.populate(SL.CAST);
@@ -60,7 +68,8 @@
       if (this.fade) this.fade.next.resize(W, H);
     }
 
-    start(timerMin, sceneName) {
+    start(timerMin, sceneName, style) {
+      if (style) this.style = style;
       this.timerMin = timerMin;
       this.elapsed = 0;
       this.running = true;
@@ -68,7 +77,7 @@
       this.audio.init();
       this.audio.resume();
       this.sceneTime = 0;
-      if (sceneName && sceneName !== this.cur.name && SL.SCENES[sceneName]) {
+      if (sceneName && (sceneName !== this.cur.name || this.cur.style !== this.style) && this.sceneSet()[sceneName]) {
         // slow crossfade from the scene behind the intro to the chosen one
         const next = this.make(sceneName);
         this.lastName = sceneName;
@@ -135,8 +144,10 @@
         this.fade.next.update(dt * ts, this.T);
         this.fade.t += dt;
         if (this.fade.t >= FADE_SEC) {
+          const old = this.cur;
           this.cur = this.fade.next;
           this.fade = null;
+          if (old.dispose) old.dispose(); // free GPU memory of 3D scenes
           this.sceneTime = 0;
           this.sceneDur = rr(240, 420) * (1 + this.night * 0.5);
         }

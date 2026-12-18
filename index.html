@@ -36,7 +36,8 @@
   <section id="picker" class="overlay hidden" aria-label="Choose a scene">
     <div class="picker">
       <h2>Choose a scene</h2>
-      <p class="sub">Each one has its own soundscape. You can turn on auto-change later from the bottom bar.</p>
+      <div class="styles" id="style-switch" role="radiogroup" aria-label="Art style"></div>
+      <p class="sub">Pick an art style, then a scene. Each scene has its own soundscape; you can turn on auto-change later from the bottom bar.</p>
       <div class="scenes" id="scene-list"></div>
       <button id="back" class="ghost">Back</button>
     </div>
@@ -82,6 +83,9 @@
   <script src="js/creature.js"></script>
   <script src="js/activities.js"></script>
   <script src="js/scenes.js"></script>
+  <script src="js/drawn.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/three-scenes.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/director.js"></script>
   <script src="js/main.js"></script>

@@ -65,6 +65,26 @@
 
   // ——— scene picker ———
   const list = $('scene-list');
+  // the picker always opens on the first style (Hand-drawn); the choice applies to this session
+  let style = (SL.STYLE_INFO && SL.STYLE_INFO[0].key) || 'classic';
+  const thumb = (key) => `assets/previews/${style === 'classic' ? '' : style + '-'}${key}.jpg`;
+  const styleBox = $('style-switch');
+  for (const s of SL.STYLE_INFO || []) {
+    const b = document.createElement('button');
+    b.textContent = s.title;
+    b.dataset.style = s.key;
+    b.setAttribute('role', 'radio');
+    b.addEventListener('click', () => { style = s.key; renderStyle(); });
+    styleBox.appendChild(b);
+  }
+  if (!styleBox.children.length) styleBox.hidden = true;
+  function renderStyle() {
+    for (const b of styleBox.children) {
+      b.classList.toggle('on', b.dataset.style === style);
+      b.setAttribute('aria-checked', String(b.dataset.style === style));
+    }
+    for (const img of list.querySelectorAll('img[data-key]')) img.src = thumb(img.dataset.key);
+  }
   const card = (key, title, sound, media) => {
     const b = document.createElement('button');
     b.className = 'scene-card';
@@ -74,10 +94,11 @@
     list.appendChild(b);
   };
   for (const s of SL.SCENE_INFO) {
-    card(s.key, s.title, s.sound, `<img class="thumb" src="assets/previews/${s.key}.jpg" alt="" loading="lazy">`);
+    card(s.key, s.title, s.sound, `<img class="thumb" data-key="${s.key}" alt="">`);
   }
-  const mix = SL.SCENE_INFO.filter((s) => s.key !== 'bedroom').map((s) => `<img src="assets/previews/${s.key}.jpg" alt="">`).join('');
+  const mix = SL.SCENE_INFO.filter((s) => s.key !== 'bedroom').map((s) => `<img data-key="${s.key}" alt="">`).join('');
   card('random', 'Surprise me', 'A random scene', `<div class="mix">${mix}</div>`);
+  renderStyle();
 
   let picking = false;
   function openPicker(on) {
@@ -94,7 +115,7 @@
     picking = false;
     prefs.timer = chosen; savePrefs();
     $('timer').value = String(chosen);
-    dir.start(chosen, key);
+    dir.start(chosen, key, style);
     $('picker').classList.add('hidden');
     wake(true);
     poke();
